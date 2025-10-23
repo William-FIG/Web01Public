@@ -1,0 +1,105 @@
+{
+	"policy": {
+		"Version": "1",
+		"Statement": [
+			{
+				"Action": [
+					"oss:*"
+				],
+				"Resource": [
+					"acs:oss:*:*:*"
+				],
+				"Effect": "Allow"
+			}
+		]
+	},
+	"uploadPolicy": {
+		"Version": "1",
+		"Statement": [
+			{
+				"Action": [
+					"vod:CreateUploadVideo",
+					"vod:RefreshUploadVideo",
+					"vod:CreateUploadImage"
+				],
+				"Resource": "*",
+				"Effect": "Allow"
+			}
+		]
+	},
+	"vodReadOnlyAccessPolicy": {
+		"Version": "1",
+		"Statement": [
+			{
+				"Action": [
+					"vod:Get*",
+					"vod:List*",
+					"vod:Search*",
+					"vod:Category*",
+					"vod:Describe*"
+				],
+				"Resource": "*",
+				"Effect": "Allow"
+			}
+		]
+	},
+	"defaultPolicy": {
+		"Version": "1",
+		"Statement": [
+			{
+				"Action": "vod:*",
+				"Resource": "*",
+				"Effect": "Allow"
+			}
+		]
+	},
+	"ossPolicy": {
+		"Version": "1",
+		"Statement": [
+			{
+				"Action": [
+					"oss:*"
+				],
+				"Resource": [
+					"acs:oss:*:*:*"
+				],
+				"Effect": "Allow"
+			}
+		]
+	},
+	"ossFullPolicy": {
+		"Version": "1",
+		"Statement": [
+			{
+				"Action": "oss:*",
+				"Effect": "Allow",
+				"Resource": "*"
+			}
+		]
+	},
+	"all": {
+		"Version": "1",
+		"Statement": [
+			{
+				"Action": "*",
+				"Effect": "Allow",
+				"Resource": "*"
+			}
+		]
+	},
+	"fullOssVod": {
+		"Version": "1",
+		"Statement": [
+			{
+				"Action": "oss:*",
+				"Effect": "Allow",
+				"Resource": "*"
+			},
+			{
+				"Action": "vod:*",
+				"Resource": "*",
+				"Effect": "Allow"
+			}
+		]
+	}
+}

@@ -1,0 +1,82 @@
+# 编译输出
+server/target/
+server/*.jar
+server/*.war
+
+# 上传文件目录
+server/uploads/
+server/uploads/files/
+server/uploads/images/
+server/uploads/videos/
+server/uploads/routes/
+
+# 日志文件
+*.log
+logs/
+server/logs/
+
+# 临时文件
+*.tmp
+*.temp
+*.swp
+*.swo
+*~
+
+# IDE文件
+.idea/
+.vscode/
+*.iml
+*.ipr
+*.iws
+
+# 操作系统文件
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# 压缩包
+*.zip
+*.tar.gz
+*.rar
+
+# 环境配置文件（包含敏感信息）
+.env
+.env.local
+.env.production
+.env.development
+
+# 数据库文件
+*.db
+*.sqlite
+*.sqlite3
+
+# 缓存文件
+.cache/
+*.cache
+
+# 依赖包
+web-user/node_modules/
+web-user/dist/
+
+# 构建输出
+web-user/dist/
+web-user/build/
+
+# 测试覆盖率报告
+coverage/
+*.lcov
+
+# 备份文件
+*.bak
+*.backup
+
+# 密钥文件
+*.pem
+*.key
+*.crt
+*.p12
+*.pfx
+
+# 配置文件（如果包含敏感信息）
+# 注意：application-prod.yml 已清理敏感数据，可以上传
+# 但建议在生产环境中使用环境变量

@@ -1,0 +1,107 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: server
+  servlet:
+    multipart:
+      max-file-size: 200MB
+      max-request-size: 200MB 
+  
+  # 数据源配置
+  datasource:
+    driver-class-name: 
+    username: 
+    password: 
+  
+  # Redis配置
+  redis:
+    host: localhost
+    port: 6379
+    database: 0
+    timeout: 10000ms
+    lettuce:
+      pool:
+        max-active: 8
+        max-wait: -1ms
+        max-idle: 8
+        min-idle: 0
+        
+  # SpringFox Swagger配置
+  mvc:
+    pathmatch:
+      matching-strategy: ant_path_matcher
+
+
+# MyBatis Plus配置
+mybatis-plus:
+  configuration:
+    log-impl: org.apache.ibatis.logging.stdout.StdOutImpl
+    map-underscore-to-camel-case: true
+  global-config:
+    db-config:
+      id-type: auto
+      logic-delete-field: deleted
+      logic-delete-value: 1
+      logic-not-delete-value: 0
+  mapper-locations: classpath:mapper/*.xml
+
+# 日志配置
+logging:
+  level:
+    com.web01: debug
+    org.springframework.web: debug
+
+file:
+  upload-path: 
+
+
+# FFmpeg配置
+# ffmpeg:
+#  path: C:\ProgramData\chocolatey\bin\ffmpeg.exe # 可以改为完整路径，如: C:/ffmpeg/bin/ffmpeg.exe 
+
+# 阿里云配置
+aliyun:
+  # AccessKey配置
+  accessKeyId: 
+  accessKeySecret: 
+  
+  # VOD配置
+  vod:
+    regionId:
+    endpoint:
+    appId: 
+    
+  # ICE智能媒体服务配置
+  ice:
+    regionId: 
+    endpoint:
+    
+  # 回调URL配置
+  callback:
+    baseUrl:
+    vodCallbackUrl: 
+    iceCallbackUrl: 
+
+# OSS配置
+oss:
+  useInternal: 
+  bucketName: 
+  bucketUrl: 
+  bucketUrl_internal: 
+  endPoint:
+  endPoint_internal:
+  ram:
+    accessKeyId:
+    accessKeySecret:
+  sts:
+    endpoint:                                     
+    roleArn: 
+    roleSessionName:
+  
+
+# 微信小程序配置
+wechat:
+  appId: 
+  secret: 

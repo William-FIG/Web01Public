@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.web01.mapper.MaterialVideoMapper">
+
+    <!-- 通用查询映射结果 -->
+    <resultMap id="BaseResultMap" type="com.web01.common">
+        <id column="id" property="id"/>
+        <result column="material_name" property="materialName"/>
+        <result column="material_type" property="materialType"/>
+        <result column="vertical_type" property="verticalType"/>
+        <result column="video_id" property="videoId"/>
+        <result column="video_url" property="videoUrl"/>
+        <result column="video_cover" property="videoCover"/>
+        <result column="duration_ms" property="durationMs"/>
+        <result column="width" property="width"/>
+        <result column="height" property="height"/>
+        <result column="enable_flag" property="enableFlag"/>
+        <result column="del_flag" property="delFlag"/>
+        <result column="create_time" property="createTime"/>
+        <result column="update_time" property="updateTime"/>
+    </resultMap>
+
+    <!-- 通用查询结果列 -->
+    <sql id="Base_Column_List">
+        id, material_name, material_type, vertical_type, video_id, video_url, video_cover, duration_ms, width, height, enable_flag, del_flag, create_time, update_time
+    </sql>
+
+    <insert id="insertList" parameterType="List">
+        insert into material_video
+        (id, material_name, material_type, video_id, video_url, video_cover, duration_ms, width, height)
+        values
+        <foreach collection="list" item="item" separator=",">
+            (#{item.id}, #{item.materialName}, #{item.materialType},
+             #{item.videoId}, #{item.videoUrl}, #{item.videoCover},
+             #{item.durationMs}, #{item.width}, #{item.height})
+        </foreach>
+    </insert>
+
+    <select id="findMatchList" resultType="com.web01.vo.MaterialVideoVo">
+        select mv.*, 
+               '' as tagIds,
+               '' as sightsIds,
+               '' as brandIds
+        from material_video mv
+        where mv.enable_flag = 1 
+        and mv.del_flag = 0
+        <if test="param.materialType != null">
+            and mv.material_type = #{param.materialType}
+        </if>
+        <if test="param.verticalType != null">
+            and mv.vertical_type = #{param.verticalType}
+        </if>
+        order by mv.create_time desc
+        limit 100
+    </select>
+
+</mapper> 

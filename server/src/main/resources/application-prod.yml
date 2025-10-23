@@ -1,0 +1,132 @@
+server:
+  port: 8080
+  # 解决SSL/HTTPS问题
+  ssl:
+    enabled: false
+  # 配置Tomcat以处理SSL问题
+  tomcat:
+    max-threads: 200
+    min-spare-threads: 10
+    max-connections: 8192
+    accept-count: 100
+    connection-timeout: 60000
+    # 文件上传优化
+    max-http-form-post-size: 2GB
+    max-swallow-size: 2GB
+
+spring:
+  application:
+    name: server
+  servlet:
+    multipart:
+      max-file-size: 2GB
+      max-request-size: 2GB
+      file-size-threshold: 2MB
+      location: /tmp 
+  
+  # 数据源配置
+  datasource:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    url: jdbc:mysql://localhost:3306/web01_user_db?useUnicode=true&characterEncoding=UTF-8&serverTimezone=Asia/Shanghai&allowPublicKeyRetrieval=true&useSSL=false
+    username: ${DB_USERNAME:root}
+    password: ${DB_PASSWORD:your_password_here}
+    hikari:
+      maximum-pool-size: 20
+      minimum-idle: 5
+      connection-timeout: 30000
+      idle-timeout: 600000
+      max-lifetime: 1800000
+  
+  # Redis配置
+  redis:
+    host: localhost
+    port: 6379
+    database: 0
+    timeout: 10000ms
+    lettuce:
+      pool:
+        max-active: 8
+        max-wait: -1ms
+        max-idle: 8
+        min-idle: 0
+        
+  # SpringFox Swagger配置
+  mvc:
+    pathmatch:
+      matching-strategy: ant_path_matcher
+
+# MyBatis Plus配置
+mybatis-plus:
+  configuration:
+    log-impl: org.apache.ibatis.logging.stdout.StdOutImpl
+    map-underscore-to-camel-case: true
+  global-config:
+    db-config:
+      id-type: auto
+      logic-delete-field: deleted
+      logic-delete-value: 1
+      logic-not-delete-value: 0
+  mapper-locations: classpath:mapper/*.xml
+
+# 日志配置 - 生产环境降低日志级别
+logging:
+  level:
+    com.web01: info
+    org.springframework.web: warn
+  file:
+    name: /opt/web01/logs/web01.log
+  pattern:
+    console: "%d{yyyy-MM-dd HH:mm:ss} [%thread] %-5level %logger{36} - %msg%n"
+    file: "%d{yyyy-MM-dd HH:mm:ss} [%thread] %-5level %logger{36} - %msg%n"
+
+# 生产环境文件上传路径
+file:
+  upload-path: /opt/web01/uploads/
+
+# FFmpeg配置
+# ffmpeg:
+#  path: /usr/bin/ffmpeg # 生产环境FFmpeg路径
+
+# 阿里云配置
+aliyun:
+  # AccessKey配置
+  accessKeyId: ${ALIYUN_ACCESS_KEY_ID:your_access_key_id}
+  accessKeySecret: ${ALIYUN_ACCESS_KEY_SECRET:your_access_key_secret}
+  
+  # VOD配置
+  vod:
+    regionId: cn-shanghai
+    endpoint: vod.cn-shanghai.aliyuncs.com
+    appId: ${ALIYUN_VOD_APP_ID:your_vod_app_id}
+    
+  # ICE智能媒体服务配置
+  ice:
+    regionId: cn-shanghai
+    endpoint: ice.cn-shanghai.aliyuncs.com
+    
+  # 回调URL配置 - 生产环境使用实际IP
+  callback:
+    baseUrl: ${ALIYUN_CALLBACK_BASE_URL:http://8.148.213.205}
+    vodCallbackUrl: ${ALIYUN_CALLBACK_BASE_URL:http://8.148.213.205}/common/iceVideoCallback
+    iceCallbackUrl: ${ALIYUN_CALLBACK_BASE_URL:http://8.148.213.205}/common/iceVideoCallback
+
+# OSS配置
+oss:
+  useInternal: false
+  bucketName: ${OSS_BUCKET_NAME:your_bucket_name}
+  bucketUrl: ${OSS_BUCKET_URL:https://your-bucket.oss-cn-shanghai.aliyuncs.com}
+  bucketUrl_internal: ${OSS_BUCKET_URL_INTERNAL:https://your-bucket.oss-cn-shanghai-internal.aliyuncs.com}
+  endPoint: ${OSS_ENDPOINT:https://oss-cn-shanghai.aliyuncs.com}
+  endPoint_internal: ${OSS_ENDPOINT_INTERNAL:https://oss-cn-shanghai-internal.aliyuncs.com}
+  ram:
+    accessKeyId: ${OSS_ACCESS_KEY_ID:your_oss_access_key_id}
+    accessKeySecret: ${OSS_ACCESS_KEY_SECRET:your_oss_access_key_secret}
+  sts:
+    endpoint: ${STS_ENDPOINT:sts.cn-shanghai.aliyuncs.com}
+    roleArn: ${STS_ROLE_ARN:acs:ram::your_account_id:role/your_role_name}
+    roleSessionName: ${STS_ROLE_SESSION_NAME:developer}
+
+# 微信小程序配置
+wechat:
+  appId: ${WECHAT_APP_ID:your_wechat_app_id}
+  secret: ${WECHAT_SECRET:your_wechat_secret}
